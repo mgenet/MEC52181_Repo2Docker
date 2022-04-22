@@ -1,0 +1,40 @@
+################################################################################
+###                                                                          ###
+### Created by Martin Genet                                                  ###
+###                                                                          ###
+### École Polytechnique, Palaiseau, France                                   ###
+###                                                                          ###
+################################################################################
+
+name: PA_MECA
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - fenics=2019.1.0
+  - git=2.34.1
+  - gmsh=4.6.0 # MG20220118: This might not be necessary
+  - gnuplot=5.4.1
+  - ipywidgets=7.6.5
+  - itkwidgets=0.32.0
+  - jupyter=1.0.0
+  - jupyter_contrib_nbextensions=0.5.1
+  - jupyter_nbextensions_configurator=0.4.1
+  - matplotlib=3.5.1
+  - meshio=5.2.2
+  - notebook=6.4.3
+  - numpy=1.21.5
+  - pip
+  - python=3.8.12
+  - scipy=1.7.3
+  - sympy=1.9
+  - vtk=9.1.0
+  - vtkplotter=2020.3.1
+  - pip:
+    - gmsh==4.6.0 # MG20220118: Apparently this is needed as well
+    - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
+    - pygmsh==6.1.1 #MG20201111: physical groups seem to not work with pygmsh >= 7, see https://github.com/nschloe/pygmsh/issues/397
+    - myPythonLibrary
+    - myVTKPythonLibrary
+    - dolfin_mech
+    - dolfin_warp
