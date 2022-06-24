@@ -31,10 +31,11 @@ dependencies:
   - vtk=9.1.0
   - vtkplotter=2020.3.1
   - pip:
-    - gmsh==4.6.0 # MG20220118: Apparently this is needed as well
-    - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
-    - pygmsh==6.1.1 #MG20201111: physical groups seem to not work with pygmsh >= 7, see https://github.com/nschloe/pygmsh/issues/397
-    - myPythonLibrary
-    - myVTKPythonLibrary
     - dolfin_mech
     - dolfin_warp
+    - gmsh==4.6.0 # MG20220118: Apparently this is needed as well
+    - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
+    - myPythonLibrary
+    - myVTKPythonLibrary
+    - pygmsh==6.1.1 #MG20201111: physical groups seem to not work with pygmsh >= 7, see https://github.com/nschloe/pygmsh/issues/397
+    - zstandard==0.16.0
