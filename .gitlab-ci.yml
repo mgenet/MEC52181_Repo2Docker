@@ -20,7 +20,7 @@ build_docker:
     - DEBIAN_FRONTEND=noninteractive apt install -y tzdata
     - apt update; apt install -y docker-ce docker-ce-cli containerd.io
     - python3 -m pip install jupyter-repo2docker
-    - repo2docker --no-run --user-id 1000 --user-name jovyan --image-name $CI_REGISTRY_IMAGE https://gitlab.inria.fr/mgenet/repo2docker_pa_meca
+    - repo2docker --no-run --user-id 1000 --user-name jovyan --image-name $CI_REGISTRY_IMAGE https://gitlab.inria.fr/mgenet/MEC552B-Repo2Docker
     - docker images
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $CI_REGISTRY_IMAGE
