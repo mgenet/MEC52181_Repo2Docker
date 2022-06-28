@@ -28,7 +28,7 @@ dependencies:
   - python=3.8.12
   - scipy=1.7.3
   - sympy=1.9
-  - vtk=9.1.0
+  - vtk=9.0.0
   - vtkplotter=2020.3.1
   - pip:
     - dolfin_mech
