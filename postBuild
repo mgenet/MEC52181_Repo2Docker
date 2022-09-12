@@ -20,3 +20,6 @@ jupyter nbextension enable scratchpad/main
 
 jupyter labextension install @aquirdturtle/collapsible_headings
 jupyter labextension install @lckr/jupyterlab_variableinspector
+
+echo "alias ll=\"ls -l\"" >> ~/.bashrc
+echo "alias la=\"ls -la\"" >> ~/.bashrc
