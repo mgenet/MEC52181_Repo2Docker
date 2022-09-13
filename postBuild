@@ -18,8 +18,13 @@ jupyter nbextension enable livemdpreview/livemdpreview
 jupyter nbextension enable scratchpad/main
 # jupyter nbextension enable python-markdown/main
 
-jupyter labextension install @aquirdturtle/collapsible_headings
-jupyter labextension install @lckr/jupyterlab_variableinspector
+# jupyter labextension install @aquirdturtle/collapsible_headings #MG20220913: Apparently headings are collapsible by default
+# jupyter labextension install @lckr/jupyterlab_variableinspector #MG20220913: Build seems to fail; plus there is a weird message when starting jupyterlab; plus I cannot even find the variable inspector…
 
 echo "alias ll=\"ls -l\"" >> ~/.bashrc
 echo "alias la=\"ls -la\"" >> ~/.bashrc
+
+mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension
+echo "{\"disclaimed\": true}" >> ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension/plugin.jupyterlab-settings
+mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension
+echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension/plugin.jupyterlab-settings
