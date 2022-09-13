@@ -20,7 +20,11 @@ build_docker:
     - DEBIAN_FRONTEND=noninteractive apt install -y tzdata
     - apt update; apt install -y docker-ce docker-ce-cli containerd.io
     - docker images
-    - docker rmi $CI_REGISTRY_IMAGE || true
+    - docker rmi -f $CI_REGISTRY_IMAGE || true
+    - docker images --filter="reference=$CI_REGISTRY_IMAGE" --format="{{.Repository}}:{{.Tag}}" | xargs docker rmi || true
+    - docker images
+    - docker image prune -f
+    - docker images
     - python3 -m pip install jupyter-repo2docker
     - repo2docker --no-run --user-id 1000 --user-name jovyan --image-name $CI_REGISTRY_IMAGE https://gitlab.inria.fr/mgenet/MEC552B-Repo2Docker
     - docker images
