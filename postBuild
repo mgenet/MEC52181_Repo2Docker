@@ -29,3 +29,7 @@ mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension
 echo "{\"disclaimed\": true}" >> ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension/plugin.jupyterlab-settings
 mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension
 echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension/plugin.jupyterlab-settings
+
+rm -rf ~/apt.txt
+rm -rf ~/environment.yml
+rm -rf ~/postBuild
