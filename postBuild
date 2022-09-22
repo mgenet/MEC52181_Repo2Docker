@@ -23,6 +23,7 @@ jupyter nbextension enable scratchpad/main
 
 echo "alias ll=\"ls -l\"" >> ~/.bashrc
 echo "alias la=\"ls -la\"" >> ~/.bashrc
+echo "alias vi=\"vim\"" >> ~/.bashrc
 
 mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension
 echo "{\"disclaimed\": true}" >> ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension/plugin.jupyterlab-settings
