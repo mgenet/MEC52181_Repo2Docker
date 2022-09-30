@@ -28,7 +28,6 @@ echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-
 
 echo "alias ll=\"ls -l\"" >> ~/.bash_aliases
 echo "alias la=\"ls -la\"" >> ~/.bash_aliases
-echo "alias vi=\"vim\"" >> ~/.bash_aliases
 
 rm -rf ~/apt.txt
 rm -rf ~/environment.yml
