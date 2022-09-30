@@ -15,10 +15,12 @@ dependencies:
   - git=2.34.1
   - gnuplot=5.4.1
   - ipywidgets=7.6.5
+  - itk=5.2.0
   - itkwidgets=0.32.0
   - jupyter=1.0.0
   - jupyter_contrib_nbextensions=0.5.1
   - jupyter_nbextensions_configurator=0.4.1
+  - jupyterlab=3.4.7
   - matplotlib=3.5.1
   - meshio=5.2.2
   - notebook=6.4.3

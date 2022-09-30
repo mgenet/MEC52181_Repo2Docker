@@ -21,15 +21,18 @@ jupyter nbextension enable scratchpad/main
 # jupyter labextension install @aquirdturtle/collapsible_headings #MG20220913: Apparently headings are collapsible by default
 # jupyter labextension install @lckr/jupyterlab_variableinspector #MG20220913: Build seems to fail; plus there is a weird message when starting jupyterlab; plus I cannot even find the variable inspector…
 
-echo "alias ll=\"ls -l\"" >> ~/.bashrc
-echo "alias la=\"ls -la\"" >> ~/.bashrc
-echo "alias vi=\"vim\"" >> ~/.bashrc
-
 mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension
 echo "{\"disclaimed\": true}" >> ~/.jupyter/lab/user-settings/@jupyterlab/extensionmanager-extension/plugin.jupyterlab-settings
 mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension
 echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension/plugin.jupyterlab-settings
 
+echo "alias ll=\"ls -l\"" >> ~/.bash_aliases
+echo "alias la=\"ls -la\"" >> ~/.bash_aliases
+echo "alias vi=\"vim\"" >> ~/.bash_aliases
+
 rm -rf ~/apt.txt
 rm -rf ~/environment.yml
 rm -rf ~/postBuild
+
+pip install 'itkwidgets[notebook]>=1.0a8'
+pip install --upgrade --pre itk
