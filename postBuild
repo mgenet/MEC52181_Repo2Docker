@@ -33,5 +33,5 @@ rm -rf ~/apt.txt
 rm -rf ~/environment.yml
 rm -rf ~/postBuild
 
-pip install 'itkwidgets[notebook]>=1.0a8'
-pip install --upgrade --pre itk
+# pip install 'itkwidgets[notebook]>=1.0a8'
+# pip install --upgrade --pre itk
