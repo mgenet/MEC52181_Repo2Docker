@@ -6,17 +6,17 @@
 ###                                                                          ###
 ################################################################################
 
-# # jupyter nbextension enable latex_envs/latex_envs
-# jupyter nbextension enable highlight_selected_word/main
-# jupyter nbextension enable collapsible_headings/main
-# jupyter nbextension enable toc2/main
-# # jupyter nbextension enable load_tex_macros/main
-# jupyter nbextension enable varInspector/main
-# jupyter nbextension enable spellchecker/main
-# jupyter nbextension enable freeze/main
-# jupyter nbextension enable livemdpreview/livemdpreview
-# jupyter nbextension enable scratchpad/main
-# # jupyter nbextension enable python-markdown/main
+jupyter nbextension enable collapsible_headings/main
+jupyter nbextension enable freeze/main
+jupyter nbextension enable highlight_selected_word/main
+# jupyter nbextension enable latex_envs/latex_envs
+jupyter nbextension enable livemdpreview/livemdpreview
+# jupyter nbextension enable load_tex_macros/main
+# jupyter nbextension enable python-markdown/main
+jupyter nbextension enable scratchpad/main
+jupyter nbextension enable spellchecker/main
+jupyter nbextension enable toc2/main
+jupyter nbextension enable varInspector/main
 
 # jupyter labextension install @aquirdturtle/collapsible_headings #MG20220913: Apparently headings are collapsible by default
 # jupyter labextension install @lckr/jupyterlab_variableinspector #MG20220913: Build seems to fail; plus there is a weird message when starting jupyterlab; plus I cannot even find the variable inspector…
