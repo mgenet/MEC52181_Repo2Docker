@@ -1,15 +1,17 @@
 ################################################################################
 ###                                                                          ###
-### Created by Martin Genet                                                  ###
+### Created by Martin Genet for MEC581                                       ###
 ###                                                                          ###
 ### École Polytechnique, Palaiseau, France                                   ###
 ###                                                                          ###
 ################################################################################
 
 name: MEC581
+
 channels:
   - conda-forge
   - defaults
+
 dependencies:
   - fenics=2019.1.0
   - git=2.39.0
