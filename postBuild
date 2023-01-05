@@ -33,6 +33,7 @@ conda env config vars set CPATH=/srv/conda/envs/notebook/include/vtk-9.0
 
 rm -rf ~/apt.txt
 rm -rf ~/environment.yml
+rm -rf ~/environment-*.yml
 rm -rf ~/postBuild
 
 # pip install 'itkwidgets[notebook]>=1.0a8'
