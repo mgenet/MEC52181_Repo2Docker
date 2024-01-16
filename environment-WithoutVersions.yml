@@ -19,16 +19,16 @@ dependencies:
   - numpy=1.21.5 # MG20221220: later numpy versions seem incompatible with itkwidgets 0.32
   - scipy
   - sympy=1.9  # MG20220906: There is a problem with matrix differentiation with sympy >= 1.10, cf. https://github.com/sympy/sympy/issues/24021
-  - traitlets=5.6.0 # MG20221220: later traitlets versions seem incompatible with itkwidgets 0.32, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/588
 
 # jupyter
-  - ipywidgets=7.6.5 # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files
-  - itkwidgets=0.32.0 # MG20221220: later versions do not support meshes, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/520
+  - "ipywidgets<8" # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files # MG20230601: Somehow this is still needed, despite the updated itkwidgets version…
+  - "itkwidgets<1" # MG20221220: later versions do not support meshes, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/520
   - jupyter
   - jupyter_contrib_nbextensions
   - jupyter_nbextensions_configurator
   - jupyterlab
-  - notebook=6.4.6 # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files
+  - "notebook<6.5" # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files # MG20230601: Somehow this is still needed, despite the updated itkwidgets version…
+  - "traitlets<5.7" # MG20221220: later traitlets versions seem incompatible with itkwidgets 0.32, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/588
 
 # coding stuff
   - git
@@ -36,9 +36,8 @@ dependencies:
 # computing stuff
   - fenics=2019.1.0
   - gmsh
-  - itk
   - meshio
-  - vtk=9.0.3 # MG20221220: Apparently there is some kind of conflict between vtk9.1 & itkwidgets 0.32… # MG20220628: Apparently there is some kind of conflict between vtk9.1 & libstdc++.so.6 in Ubuntu 20.04… # MG20201223: Need to correspond to the environment variable CPATH
+  - vtk=9.0 # MG20201223: Need to correspond to the environment variable CPATH # MG20220628: Apparently there is some kind of conflict between vtk9.1 & libstdc++.so.6 in Ubuntu 20.04… # MG20221220: Apparently there is some kind of conflict between vtk9.1 & itkwidgets 0.32…
 
 # plotting stuff
   - matplotlib
@@ -46,9 +45,6 @@ dependencies:
 
   - pip
   - pip:
-# jupyter
-    - itkwidgets
-
 # computing stuff
     - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
     - gmsh
@@ -56,7 +52,7 @@ dependencies:
 # tracking stuff
     - dolfin_warp
 
-# variables:
-    # CPATH: /opt/miniconda3/envs/MEC581/include/vtk-9.0 # MG20201223: Need to correspond to the installed version of VTK
-    # CPATH: /srv/conda/envs/notebook/include/vtk-9.0 # MG20201213: Path for Binder
+variables:
+    CPATH: /srv/conda/envs/notebook/include/vtk-9.0 # MG20201213: Path for Binder
     # CPATH: ~/.conda/envs/MEC581/include/vtk-9.0 # MG20210103: Path for Salles Infos
+    # CPATH: /opt/miniconda3/envs/MEC581/include/vtk-9.0 # MG20201223: Need to correspond to the installed version of VTK

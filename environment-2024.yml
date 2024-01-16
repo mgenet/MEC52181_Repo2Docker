@@ -1,0 +1,41 @@
+################################################################################
+###                                                                          ###
+### Created by Martin Genet for MEC581                                       ###
+###                                                                          ###
+### École Polytechnique, Palaiseau, France                                   ###
+###                                                                          ###
+################################################################################
+
+name: MEC581-2024
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - fenics=2019.1.0
+  - git=2.39.0
+  - gnuplot=5.4.3
+  - ipywidgets=7.6.5
+  - itk=5.2.0
+  - itkwidgets=0.32.6
+  - jupyter=1.0.0
+  - jupyter_contrib_nbextensions=0.5.1
+  - jupyter_nbextensions_configurator=0.4.1
+  - jupyterlab=3.5.2
+  - matplotlib=3.6.2
+  - meshio=5.3.4
+  - notebook=6.4.6
+  - numpy=1.21.5
+  - python=3.8.15
+  - scipy=1.9.3
+  - sympy=1.9
+  - traitlets=5.6.0
+  - vtk=9.0.3
+
+  - pip
+  - pip:
+    - dolfin_mech==2023.12.8
+    - dolfin_warp==2023.12.6
+    - gmsh==4.11.0
+    - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0

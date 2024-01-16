@@ -29,8 +29,10 @@ echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-
 echo "alias ll=\"ls -l\"" >> ~/.bash_aliases
 echo "alias la=\"ls -la\"" >> ~/.bash_aliases
 
-conda env config vars set CPATH=/srv/conda/envs/notebook/include/vtk-9.0
+conda env config vars set CPATH=/srv/conda/envs/notebook/include/vtk-9.0 # MG20230601: Is that needed? Since it is in the environment file
 
+rm -rf ~/.gitignore
+rm -rf ~/.gitlab-ci.yml
 rm -rf ~/apt.txt
 rm -rf ~/environment.yml
 rm -rf ~/environment-*.yml
