@@ -6,7 +6,7 @@
 ###                                                                          ###
 ################################################################################
 
-name: MEC581
+name: MEC581 # MG20240123: Cannot build this environment on morak…
 
 channels:
   - conda-forge
@@ -16,19 +16,21 @@ dependencies:
 # python
   - python
   - mpi4py=3.1.3 # MG20220906: To avoid mpi warnings in FEniCS, cf. https://fenicsproject.discourse.group/t/runtimewarning-mpi4py-mpi-file-size-changed-may-indicate-binary-incompatibility-expected-32-from-c-header-got-40-from-pyobject-def-compile-class-cpp-data-mpi-comm-mpi-comm-world/6496 # MG20220906: Note that 3.0.3 leads to a `RuntimeError: Error when importing mpi4py`, but 3.1.3 seems to work.
-  - numpy=1.21.5 # MG20221220: later numpy versions seem incompatible with itkwidgets 0.32
+  - numpy=1.21.5 # MG20221220: Later numpy versions seem incompatible with itkwidgets 0.32
   - scipy
   - sympy=1.9  # MG20220906: There is a problem with matrix differentiation with sympy >= 1.10, cf. https://github.com/sympy/sympy/issues/24021
 
 # jupyter
-  - "ipywidgets<8" # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files # MG20230601: Somehow this is still needed, despite the updated itkwidgets version…
-  - "itkwidgets<1" # MG20221220: later versions do not support meshes, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/520
+  # - ipywidgets<8 # MG20221226: Cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590, though that should not be needed with itkwidgets >= 0.32.5
+  # - ipydatawidgets<4.3.3 # MG20240123: Cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/621, though that should not be needed with itkwidgets >= 0.32.6
+  - itkwidgets<1, >=0.32.6 # MG20221220: Versions >= 1 do not support meshes, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/520 # MG20240118: Version < 0.32.5 do not limit ipywidgets, notebook and traitlets versions, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590 # MG20240123: Versions <0.32.6 do not limit ipydatawidgets version, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/621
   - jupyter
   - jupyter_contrib_nbextensions
   - jupyter_nbextensions_configurator
   - jupyterlab
-  - "notebook<6.5" # MG20221226: cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590/files # MG20230601: Somehow this is still needed, despite the updated itkwidgets version…
-  - "traitlets<5.7" # MG20221220: later traitlets versions seem incompatible with itkwidgets 0.32, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/588
+  - notebook
+  # - notebook<6.5 # MG20221226: Cf. https://github.com/InsightSoftwareConsortium/itkwidgets/pull/590, though that should not be needed with itkwidgets >= 0.32.5
+  # - traitlets<5.7 # MG20221220: Cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/588, though that should not be needed with itkwidgets >= 0.32.5
 
 # coding stuff
   - git
