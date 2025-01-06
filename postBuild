@@ -6,6 +6,18 @@
 ###                                                                          ###
 ################################################################################
 
+### System config
+
+echo "alias ll=\"ls -l\"" >> ~/.bash_aliases
+echo "alias la=\"ls -la\"" >> ~/.bash_aliases
+
+conda env config vars set CPATH=/srv/conda/envs/notebook/include/vtk-9.0 # MG20230601: Is that needed? Since it is in the environment file
+
+# pip install 'itkwidgets[notebook]>=1.0a8'
+# pip install --upgrade --pre itk
+
+### Jupyter Notebook config
+
 jupyter nbextension enable collapsible_headings/main
 jupyter nbextension enable freeze/main
 jupyter nbextension enable highlight_selected_word/main
@@ -18,6 +30,8 @@ jupyter nbextension enable spellchecker/main
 jupyter nbextension enable toc2/main
 jupyter nbextension enable varInspector/main
 
+### Jupyter Lab config
+
 # jupyter labextension install @aquirdturtle/collapsible_headings #MG20220913: Apparently headings are collapsible by default
 # jupyter labextension install @lckr/jupyterlab_variableinspector #MG20220913: Build seems to fail; plus there is a weird message when starting jupyterlab; plus I cannot even find the variable inspector…
 
@@ -26,10 +40,7 @@ echo "{\"disclaimed\": true}" >> ~/.jupyter/lab/user-settings/@jupyterlab/extens
 mkdir -p ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension
 echo "{\"numberingH1\": false}" >> ~/.jupyter/lab/user-settings/@jupyterlab/toc-extension/plugin.jupyterlab-settings
 
-echo "alias ll=\"ls -l\"" >> ~/.bash_aliases
-echo "alias la=\"ls -la\"" >> ~/.bash_aliases
-
-conda env config vars set CPATH=/srv/conda/envs/notebook/include/vtk-9.0 # MG20230601: Is that needed? Since it is in the environment file
+### Cleaning
 
 rm -rf ~/.gitignore
 rm -rf ~/.gitlab-ci.yml
@@ -37,6 +48,3 @@ rm -rf ~/apt.txt
 rm -rf ~/environment.yml
 rm -rf ~/environment-*.yml
 rm -rf ~/postBuild
-
-# pip install 'itkwidgets[notebook]>=1.0a8'
-# pip install --upgrade --pre itk

@@ -41,12 +41,12 @@ dependencies:
   - python=3.8.15
   - scipy=1.9.3
   - sympy=1.9
-  - traitlets=5.6.0
+  - traitlets=5.6.0 # MG20221220: later traitlets versions seem incompatible with itkwidgets 0.32, cf. https://github.com/InsightSoftwareConsortium/itkwidgets/issues/588
   - vtk=9.0.3
 
   - pip
   - pip:
-    - dolfin_mech==2023.12.8
-    - dolfin_warp==2023.12.6
+    - dolfin_mech==2024.1.23
+    - dolfin_warp==2024.1.23
     - gmsh==4.11.0
     - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0

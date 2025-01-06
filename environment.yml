@@ -16,6 +16,7 @@ dependencies:
   - fenics=2019.1.0
   - git=2.39.0
   - gnuplot=5.4.3
+  - ipydatawidgets=4.3.2
   - ipywidgets=7.6.5
   - itk=5.2.0
   - itkwidgets=0.32.6
@@ -43,8 +44,8 @@ dependencies:
 
   - pip
   - pip:
-    - dolfin_mech==2023.12.8
-    - dolfin_warp==2023.12.6
+    - dolfin_mech==2024.1.23
+    - dolfin_warp==2024.1.23
     - gmsh==4.11.0
     - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
 
