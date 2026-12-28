@@ -13,6 +13,7 @@ channels:
   - defaults
 
 dependencies:
+  - expat=2.5
   - fenics=2019.1.0
   - git=2.39.0
   - gnuplot=5.4.3
@@ -44,8 +45,8 @@ dependencies:
 
   - pip
   - pip:
-    - dolfin_mech==2024.1.23
-    - dolfin_warp==2024.1.23
+    - dolfin_mech==2024.10.17
+    - dolfin_warp==2024.12.23
     - gmsh==4.11.0
     - git+https://github.com/dolfin-adjoint/pyadjoint.git@2019.1.0
 
