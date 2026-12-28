@@ -48,3 +48,5 @@ rm -rf ~/apt.txt
 rm -rf ~/environment.yml
 rm -rf ~/environment-*.yml
 rm -rf ~/postBuild
+rm -rf ~/.github
+rm -rf ~/README.md
