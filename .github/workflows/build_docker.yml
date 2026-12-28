@@ -38,5 +38,6 @@ jobs:
     - name: Check docker image (main packages)
       run: docker run --rm ${{steps.repo2docker.outputs.IMAGE_SHA_NAME}} python -c "import dolfin, dolfin_warp, dolfin_mech, vtk, itk, itkwidgets, gmsh; print('OK')"
 
+    # (store_widget_state=False because nbclient 0.10.4 calls zip(strict=…) there, which does not exist in python 3.8.)
     - name: Check docker image (run E1 from the subjects repository, in Jupyter)
-      run: docker run --rm ${{steps.repo2docker.outputs.IMAGE_SHA_NAME}} bash -c "git clone -q --depth 1 https://github.com/mgenet/MEC52181_NOTEBOOKS-Subjects.git /tmp/subjects && cd /tmp/subjects/E1 && jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1200 --output E1-executed.ipynb E1-Subject.ipynb && tail -n 1 E1/*displacement_error.dat"
+      run: docker run --rm ${{steps.repo2docker.outputs.IMAGE_SHA_NAME}} bash -c "git clone -q --depth 1 https://github.com/mgenet/MEC52181_NOTEBOOKS-Subjects.git /tmp/subjects && cd /tmp/subjects/E1 && jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1200 --ExecutePreprocessor.store_widget_state=False --output E1-executed.ipynb E1-Subject.ipynb && tail -n 1 E1/*displacement_error.dat"
